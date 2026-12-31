@@ -1,0 +1,36 @@
+<view class="listing-row listing-row--{{layout}} {{embedded ? 'listing-row--embedded' : ''}}" catchtap="onOpen" hover-class="listing-row--press" hover-stay-time="80">
+  <view class="listing-row__media listing-row__media--{{tone}}">
+    <image wx:if="{{image}}" class="listing-row__image" src="{{image}}" mode="aspectFill" />
+    <view wx:else class="listing-row__placeholder">
+      <view wx:if="{{layout === 'tile'}}" class="listing-row__photo" />
+      <icon wx:else name="{{icons.photo}}" size="36rpx" color="muted" />
+    </view>
+    <view wx:if="{{layout === 'tile' && badge}}" class="listing-row__badge"><text>{{badge}}</text></view>
+    <view wx:if="{{layout === 'tile' && hideable}}" class="listing-row__hide {{hiding ? 'is-busy' : ''}}" catchtap="onHide" aria-role="button" aria-label="不感兴趣">
+      <icon name="{{icons.close}}" size="26rpx" color="ink" />
+    </view>
+  </view>
+  <view class="listing-row__body">
+    <view wx:if="{{layout !== 'tile'}}" class="listing-row__top">
+      <text class="listing-row__price price">¥{{displayPrice}}</text>
+    </view>
+    <text class="listing-row__title">{{title}}</text>
+    <text wx:if="{{layout !== 'tile' && description}}" class="listing-row__description">{{description}}</text>
+    <view wx:if="{{layout === 'tile'}}" class="listing-row__price-row">
+      <text class="listing-row__yen">¥</text>
+      <text class="listing-row__price price">{{displayPrice}}</text>
+      <text wx:if="{{originalPrice}}" class="listing-row__was">¥{{originalPrice}}</text>
+    </view>
+    <view class="listing-row__meta {{layout === 'tile' ? 'listing-row__meta--tile' : ''}}">
+      <icon wx:if="{{layout !== 'tile' && (location || campus)}}" name="{{icons.location}}" size="22rpx" color="moss" />
+      <view wx:if="{{layout === 'tile' && (location || campus)}}" class="listing-row__pin" />
+      <text>{{location || campus}}</text>
+      <text wx:if="{{layout !== 'tile' && hint}}" class="listing-row__hint">{{hint}}</text>
+    </view>
+    <view wx:if="{{layout === 'tile' && reasons.length}}" class="listing-row__reason">
+      <icon name="{{icons.sparkle}}" size="20rpx" color="accent" />
+      <text>{{reasons[0]}}</text>
+    </view>
+    <match-reason wx:if="{{layout !== 'tile' && reasons.length}}" reasons="{{reasons}}" />
+  </view>
+</view>

@@ -1,0 +1,5 @@
+.nav-space {
+  flex: none;
+  width: 100%;
+  pointer-events: none;
+}

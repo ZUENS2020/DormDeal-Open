@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "icon": "/components/icon/index",
+    "page-state": "/components/page-state/index",
+    "network-banner": "/components/network-banner/index",
+    "listing-row": "/components/listing-row/index",
+    "fab-dial": "/components/fab-dial/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

@@ -1,0 +1,9 @@
+<view
+  class="dd-btn dd-btn--{{variant}} {{disabled || loading ? 'is-disabled' : ''}}"
+  hover-class="{{disabled || loading ? 'none' : 'dd-btn--hover'}}"
+  catchtap="onTap"
+  aria-role="button"
+  aria-disabled="{{disabled || loading}}"
+>
+  <slot />
+</view>

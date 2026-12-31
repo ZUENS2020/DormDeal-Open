@@ -1,0 +1,46 @@
+.favorite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.favorite-card {
+  padding: 18rpx 20rpx 0;
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--raise);
+}
+
+.favorite-card.is-unavailable {
+  opacity: 0.68;
+}
+
+.favorite-card__footer {
+  display: flex;
+  min-height: 72rpx;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  border-top: 1rpx solid var(--subtle-strong);
+}
+
+.favorite-card__state {
+  color: var(--muted);
+  font-size: 21rpx;
+}
+
+.favorite-card__remove {
+  display: flex;
+  min-width: 128rpx;
+  min-height: 64rpx;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 22rpx;
+  font-weight: 650;
+}
+
+.favorite-card__remove--press {
+  opacity: 0.58;
+}

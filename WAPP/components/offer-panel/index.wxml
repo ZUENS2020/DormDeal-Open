@@ -1,0 +1,5 @@
+<view class="offer">
+  <status-badge text="{{status}}" tone="{{tone}}" />
+  <text class="offer__price price">¥{{price}}</text>
+  <text wx:if="{{countdown}}" class="offer__time mono">{{countdown}}</text>
+</view>

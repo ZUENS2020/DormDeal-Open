@@ -1,0 +1,18 @@
+<view class="composer {{readonly ? 'composer--readonly' : ''}}" bindtap="onTap">
+  <icon name="{{icons.wanted}}" size="32rpx" color="muted" />
+  <input
+    wx:if="{{!readonly}}"
+    class="composer__input"
+    value="{{value}}"
+    placeholder="{{placeholder}}"
+    confirm-type="search"
+    aria-label="{{placeholder}}"
+    bindinput="onInput"
+    bindconfirm="onConfirm"
+  />
+  <text wx:else class="composer__placeholder">{{placeholder}}</text>
+  <button wx:if="{{!readonly && value}}" class="composer__clear" catchtap="onClear" aria-label="清空">
+    <icon name="{{icons.close}}" size="28rpx" color="muted" />
+  </button>
+  <icon wx:if="{{readonly}}" name="{{icons.arrow}}" size="28rpx" color="muted" />
+</view>

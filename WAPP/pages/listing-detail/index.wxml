@@ -1,0 +1,54 @@
+<view class="page secondary-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+  <view wx:if="{{missing}}" class="panel"><page-state state="empty" title="这条已经不在广场里" description="可能已成交或下架。" /></view>
+  <block wx:else>
+    <swiper wx:if="{{images.length}}" class="detail-gallery" indicator-dots autoplay="{{false}}">
+      <swiper-item wx:for="{{images}}" wx:key="*this">
+        <image
+          class="detail-gallery__image"
+          src="{{item}}"
+          mode="aspectFill"
+          data-index="{{index}}"
+          bindtap="onPreviewImage"
+          show-menu-by-longpress="{{true}}"
+        />
+      </swiper-item>
+    </swiper>
+    <view class="detail-hero">
+      <text class="detail-kicker">{{statusLabel}}</text>
+      <text class="detail-title">{{title}}</text>
+      <text class="detail-price">{{priceLabel}}</text>
+    </view>
+    <view class="detail-panel">
+      <text class="detail-label">详情</text>
+      <text class="detail-body">{{description || '发布人还没有补充详情。'}}</text>
+    </view>
+    <view class="detail-panel">
+      <view class="detail-row"><text>校区</text><text>{{campus}}</text></view>
+      <view wx:if="{{location && location !== campus}}" class="detail-row"><text>地址</text><text>{{location}}</text></view>
+    </view>
+    <view wx:if="{{ownerProfileId}}" class="detail-panel detail-profile-link" bindtap="onOpenOwner" hover-class="detail-profile-link--press" hover-stay-time="80" aria-role="button">
+      <text>查看发布者主页</text>
+      <text class="detail-profile-link__arrow">›</text>
+    </view>
+    <view wx:if="{{canRemove}}" class="detail-owner">
+      <dd-button variant="outline" loading="{{removing}}" bind:tap="onRemove">下架</dd-button>
+    </view>
+    <view wx:if="{{canFavorite || canHide}}" class="detail-utilities">
+      <view wx:if="{{canFavorite}}" class="detail-utility">
+        <dd-button variant="outline" loading="{{favoriteBusy}}" bind:tap="onFavorite">{{isFavorited ? '取消收藏' : '收藏'}}</dd-button>
+      </view>
+      <view wx:if="{{canHide}}" class="detail-utility">
+        <dd-button variant="outline" loading="{{hideBusy}}" bind:tap="onHideRecommendation">不感兴趣</dd-button>
+      </view>
+    </view>
+    <view wx:if="{{canChat}}" class="detail-cta">
+      <dd-button loading="{{chatting}}" bind:tap="onChat">聊一聊</dd-button>
+    </view>
+    <view wx:if="{{!isOwner && !missing}}" class="detail-owner">
+      <dd-button variant="outline" bind:tap="onReport">举报</dd-button>
+    </view>
+  </block>
+</view>

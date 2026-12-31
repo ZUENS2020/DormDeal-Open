@@ -1,0 +1,18 @@
+<view class="tab-wrap">
+  <view class="tab-bar">
+    <view
+      wx:for="{{items}}"
+      wx:key="value"
+      class="tab-bar__item {{value === item.value ? 'is-active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onSelect"
+      hover-class="tab-bar__item--hover"
+      aria-role="tab"
+      aria-selected="{{value === item.value}}"
+      aria-label="{{item.label}}"
+    >
+      <icon name="{{item.icon}}" size="36rpx" color="{{value === item.value ? accent : muted}}" />
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+</view>

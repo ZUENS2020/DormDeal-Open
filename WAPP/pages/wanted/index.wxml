@@ -1,0 +1,4 @@
+<view class="page">
+  <nav-back />
+  <nav-space />
+</view>

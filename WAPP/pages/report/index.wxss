@@ -1,0 +1,36 @@
+.reason-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.reason-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 28rpx;
+  color: #2f2b26;
+}
+
+.detail-input {
+  margin-top: 16rpx;
+  width: 100%;
+  min-height: 180rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  border-radius: 16rpx;
+  background: #f7f3ec;
+  font-size: 28rpx;
+}
+
+.field-error {
+  display: block;
+  margin: 16rpx 32rpx;
+  color: #bd5338;
+  font-size: 24rpx;
+}
+
+.detail-cta {
+  margin: 32rpx;
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@dormdeal/runtime": ["./cloudfunctions/runtime/mysql.ts"],
+      "@dormdeal/contracts": ["./packages/contracts/src/index.ts"],
+      "@dormdeal/domain": ["./packages/domain/src/index.ts"],
+      "@dormdeal/shared": ["./packages/shared/src/index.ts"]
+    },
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
+  "include": ["cloudfunctions/**/*.ts", "tests/staging/**/*.ts"],
+  "exclude": ["**/*.test.ts", "**/node_modules/**", "**/dist/**"]
+}

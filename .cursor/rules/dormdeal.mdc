@@ -1,0 +1,12 @@
+---
+description: DormDeal 产品与仓库红线，每次对话都适用
+alwaysApply: true
+---
+
+# DormDeal 核心
+
+- 产品：校园 AI 供需匹配，不是校园闲鱼。术语以 `CONTEXT.md` 为准。
+- 小程序工程是 `WAPP/`，用微信开发者工具打开该目录。
+- 冻结 Spec 在 `specs/dormdeal-v1/`，不要改正文迁就实现；不要改 `Plans/` 除非用户要求。
+- 禁止 `tcb deploy` 一键全量。staging EnvId 固定为 `dormdeal-example-env`。
+- 对用户用中文。仓库级 Skill 统一从 `.agents/skills/dormdeal-*` 读取；详细流程以 `docs/agent-workflows/` 为准。

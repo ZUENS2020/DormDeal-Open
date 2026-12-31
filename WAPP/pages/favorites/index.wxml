@@ -1,0 +1,41 @@
+<view class="page secondary-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+  <view class="page-header">
+    <text class="eyebrow">MY SAVES</text>
+    <text class="title">收藏</text>
+    <text class="page-header__description">仍在售与已不可用内容分开标记，不会悄悄从列表消失。</text>
+  </view>
+
+  <view wx:if="{{offline}}" class="panel">
+    <page-state state="offline" action-text="重试" bind:action="onReload" />
+  </view>
+  <view wx:elif="{{loading}}" class="panel">
+    <page-state state="loading" title="正在读取收藏" />
+  </view>
+  <view wx:elif="{{errorText}}" class="panel">
+    <page-state state="error" title="没能读到收藏" description="{{errorText}}" action-text="重试" bind:action="onReload" />
+  </view>
+  <view wx:elif="{{items.length}}" class="favorite-list">
+    <view wx:for="{{items}}" wx:key="id" class="favorite-card {{item.availability === 'unavailable' ? 'is-unavailable' : ''}}">
+      <listing-row
+        card-id="{{item.id}}"
+        bind:open="onOpen"
+        embedded="{{true}}"
+        title="{{item.title}}"
+        price="{{item.price}}"
+        location="{{item.location}}"
+        hint="{{item.availabilityLabel}}"
+        image="{{item.image}}"
+      />
+      <view class="favorite-card__footer">
+        <text class="favorite-card__state">{{item.availabilityLabel}}</text>
+        <view class="favorite-card__remove" data-id="{{item.id}}" catchtap="onRemove" hover-class="favorite-card__remove--press" aria-role="button">取消收藏</view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="panel">
+    <page-state state="empty" title="还没有收藏" description="在商品详情里点收藏，之后会出现在这里。" action-text="回广场看看" bind:action="onHome" />
+  </view>
+</view>

@@ -1,0 +1,46 @@
+<view class="page secondary-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+
+  <view wx:if="{{loading}}" class="panel">
+    <page-state state="loading" title="正在读取用户主页" />
+  </view>
+  <view wx:elif="{{errorText}}" class="panel">
+    <page-state state="error" title="用户主页暂不可用" description="{{errorText}}" action-text="重试" bind:action="onReload" />
+  </view>
+  <block wx:else>
+    <view class="profile-card">
+      <image wx:if="{{avatarUrl}}" class="profile-card__avatar" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+      <view wx:else class="profile-card__avatar profile-card__avatar--fallback">{{initial}}</view>
+      <view class="profile-card__body">
+        <text class="profile-card__name">{{nickname}}</text>
+        <view class="profile-card__meta">
+          <text class="verified-badge {{profile.campusStatus === 'verified' ? '' : 'is-pending'}}">{{campusLabel}}</text>
+          <text wx:if="{{schoolName}}" class="profile-card__school">{{schoolName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="seg">
+      <view class="seg__item {{tab === 'listings' ? 'is-active' : ''}}" data-tab="listings" bindtap="onTab">在售 {{listings.length}}{{listingsNextOffset !== null ? "+" : ""}}</view>
+      <view class="seg__item {{tab === 'wanted' ? 'is-active' : ''}}" data-tab="wanted" bindtap="onTab">求购 {{wanted.length}}{{wantedNextOffset !== null ? "+" : ""}}</view>
+    </view>
+
+    <view wx:if="{{tab === 'listings' && listings.length}}" class="profile-list">
+      <listing-row wx:for="{{listings}}" wx:key="id" card-id="{{item.id}}" bind:open="onOpen" embedded="{{true}}" title="{{item.title}}" price="{{item.price}}" location="{{item.location}}" image="{{item.image}}" />
+    </view>
+    <view wx:elif="{{tab === 'wanted' && wanted.length}}" class="profile-list">
+      <listing-row wx:for="{{wanted}}" wx:key="id" card-id="{{item.id}}" bind:open="onOpen" embedded="{{true}}" title="{{item.title}}" price="{{item.price}}" location="{{item.location}}" image="{{item.image}}" />
+    </view>
+    <view wx:else class="panel">
+      <page-state state="empty" title="{{tab === 'listings' ? '暂无公开在售' : '暂无公开求购'}}" description="这里只展示当前仍在广场公开的内容。" />
+    </view>
+    <view wx:if="{{tab === 'listings' && listingsNextOffset !== null}}" class="profile-more">
+      <dd-button variant="outline" loading="{{loadingMore}}" bind:tap="onLoadMore">加载更多在售</dd-button>
+    </view>
+    <view wx:if="{{tab === 'wanted' && wantedNextOffset !== null}}" class="profile-more">
+      <dd-button variant="outline" loading="{{loadingMore}}" bind:tap="onLoadMore">加载更多求购</dd-button>
+    </view>
+  </block>
+</view>

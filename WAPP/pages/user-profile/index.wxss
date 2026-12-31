@@ -1,0 +1,78 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 28rpx;
+  border: 1rpx solid rgba(45, 40, 35, 0.08);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--raise);
+}
+
+.profile-card__avatar {
+  display: flex;
+  width: 112rpx;
+  height: 112rpx;
+  flex: none;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1rpx solid var(--line);
+  border-radius: 16rpx;
+  background: var(--sunken);
+}
+
+.profile-card__avatar--fallback {
+  color: var(--accent);
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.profile-card__body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.profile-card__name {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 36rpx;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.profile-card__school {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 8rpx 0 24rpx;
+}
+
+.profile-list listing-row {
+  padding: 20rpx;
+  border: 1rpx solid rgba(45, 40, 35, 0.08);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--raise);
+}
+
+.profile-more {
+  padding: 0 0 32rpx;
+}

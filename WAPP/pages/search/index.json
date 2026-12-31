@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "icon": "/components/icon/index",
+    "dd-button": "/components/button/index",
+    "listing-row": "/components/listing-row/index",
+    "nav-space": "/components/nav-space/index",
+    "network-banner": "/components/network-banner/index",
+    "page-state": "/components/page-state/index"
+  }
+}

@@ -1,0 +1,65 @@
+.setting-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--raise);
+}
+
+.setting-card__copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.setting-card__title,
+.privacy-note__title {
+  color: var(--ink);
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.setting-card__description {
+  color: var(--muted);
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.privacy-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.privacy-note__title {
+  padding-bottom: 14rpx;
+}
+
+.privacy-note__row {
+  display: grid;
+  grid-template-columns: 150rpx 1fr;
+  gap: 18rpx;
+  padding: 18rpx 0;
+  border-top: 1rpx solid var(--subtle-strong);
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.privacy-note__row text:first-child {
+  color: var(--moss);
+  font-weight: 650;
+}
+
+.privacy-note__row text:last-child {
+  color: var(--graphite);
+}

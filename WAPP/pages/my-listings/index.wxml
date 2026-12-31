@@ -1,0 +1,43 @@
+<view class="page secondary-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+  <view class="seg">
+    <view wx:for="{{tabs}}" wx:key="id" class="seg__item {{tab === item.id ? 'is-active' : ''}}" data-id="{{item.id}}" bindtap="onTab" hover-class="seg__item--press" hover-stay-time="80">
+      {{item.label}}{{item.count ? ' ' + item.count : ''}}
+    </view>
+  </view>
+
+  <view wx:if="{{pageState === 'offline'}}" class="panel">
+    <page-state state="offline" action-text="检查网络" busy="{{checking}}" bind:action="onReload" />
+  </view>
+  <view wx:elif="{{loading}}" class="panel">
+    <page-state state="loading" title="正在读取你的帖" />
+  </view>
+  <view wx:elif="{{errorText}}" class="panel">
+    <page-state state="error" title="没能读到你的帖" description="{{errorText}}" action-text="重试" bind:action="onReload" />
+  </view>
+  <view wx:elif="{{items.length}}" class="inv-list">
+    <view wx:for="{{items}}" wx:key="id" class="inv-card">
+      <listing-row
+        card-id="{{item.id}}"
+        bind:open="onOpen"
+        layout="row"
+        embedded="{{true}}"
+        title="{{item.title}}"
+        price="{{item.price}}"
+        location="{{item.location}}"
+        hint="{{item.statusLabel}}"
+        image="{{item.image}}"
+      />
+      <view wx:if="{{item.canEdit || item.canRemove || item.canAppeal}}" class="inv-card__footer">
+        <view wx:if="{{item.canEdit}}" class="inv-action" data-id="{{item.id}}" catchtap="onEdit" hover-class="inv-action--press" hover-stay-time="80" aria-role="button">继续编辑</view>
+        <view wx:if="{{item.canAppeal}}" class="inv-action" data-id="{{item.id}}" data-version="{{item.version}}" catchtap="onAppeal" hover-class="inv-action--press" hover-stay-time="80" aria-role="button">申诉</view>
+        <view wx:if="{{item.canRemove}}" class="inv-action inv-action--danger" data-id="{{item.id}}" data-version="{{item.version}}" catchtap="onRemove" hover-class="inv-action--press" hover-stay-time="80" aria-role="button">下架</view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="panel">
+    <page-state state="empty" title="{{emptyTitle}}" description="{{emptyDescription}}" action-text="{{emptyAction}}" bind:action="onEmptyAction" />
+  </view>
+</view>

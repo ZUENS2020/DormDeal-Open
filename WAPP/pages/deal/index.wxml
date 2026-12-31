@@ -1,0 +1,20 @@
+<view class="page deal-page">
+  <nav-back/><nav-space/><network-banner/>
+  <text class="page-title">面交与交易记录</text>
+  <text class="notice">平台不处理付款，只记录线下面交状态。</text>
+  <page-state wx:if="{{loading}}" state="loading" title="正在读取交易"/>
+  <page-state wx:elif="{{error}}" state="error" title="无法读取交易" description="{{error}}" action-text="重试" bind:action="load"/>
+  <page-state wx:elif="{{!deal}}" state="empty" title="还没有约定交易" description="可以先在聊天中发起出价，接受后再约定面交。"/>
+  <block wx:else>
+    <view class="panel"><text class="status">{{statusLabel}}</text><text class="price">约定价 ¥{{price}}</text><text>{{meetingLabel}}</text><text wx:if="{{deal.meetingPlace}}">{{deal.meetingPlace}}</text><text>买方{{deal.buyerCompleted ? '已确认完成' : '未确认完成'}} · 卖方{{deal.sellerCompleted ? '已确认完成' : '未确认完成'}}</text></view>
+    <view wx:if="{{canAct}}" class="panel">
+      <text class="section-title">面交约定</text><picker mode="date" value="{{date}}" bindchange="onDate"><view class="field">日期：{{date}}</view></picker><picker mode="time" value="{{time}}" bindchange="onTime"><view class="field">时间：{{time}}</view></picker>
+      <input class="field" placeholder="面交地点，例如图书馆门口" maxlength="120" value="{{place}}" bindinput="onPlace"/>
+      <dd-button loading="{{busy}}" bind:tap="onSchedule">保存面交约定</dd-button>
+      <dd-button wx:if="{{canComplete}}" loading="{{busy}}" bind:tap="onComplete">确认面交已完成</dd-button>
+      <view class="actions"><dd-button variant="outline" bind:tap="onCancel">取消面交</dd-button><dd-button variant="outline" bind:tap="onDispute">提交争议</dd-button></view>
+    </view>
+    <view wx:if="{{deal.status === 'disputed'}}" class="panel">争议期间暂停完成与过期处理，管理员核实后会记录处理结果。</view>
+    <view class="panel"><text class="section-title">交易时间线</text><view wx:for="{{events}}" wx:key="id" class="event"><text>{{item.title}} · {{item.actor}}</text><text class="muted">{{item.time}}</text><text wx:if="{{item.reason}}">{{item.reason}}</text></view></view>
+  </block>
+</view>

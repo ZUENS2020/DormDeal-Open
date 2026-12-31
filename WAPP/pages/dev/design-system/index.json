@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "intent-composer": "/components/intent-composer/index",
+    "listing-row": "/components/listing-row/index",
+    "status-badge": "/components/status-badge/index",
+    "match-reason": "/components/match-reason/index",
+    "offer-panel": "/components/offer-panel/index",
+    "deal-timeline": "/components/deal-timeline/index"
+  }
+}

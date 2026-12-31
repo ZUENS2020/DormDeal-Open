@@ -1,0 +1,10 @@
+{
+  "name": "probe-vision-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TokenHub vision model bake-off. Probe only.",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "^3.0.1"
+  }
+}

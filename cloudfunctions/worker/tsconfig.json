@@ -1,0 +1,48 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@dormdeal/contracts": ["../../packages/contracts/src/index.ts"],
+      "@dormdeal/domain": ["../../packages/domain/src/index.ts"],
+      "@dormdeal/shared": ["../../packages/shared/src/index.ts"],
+      "@dormdeal/runtime": ["../runtime/mysql.ts"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "../runtime/ambient.d.ts",
+    "../runtime/mysql.ts",
+    "../runtime/ai-jobs.ts",
+    "../runtime/listings.ts",
+    "../runtime/sql-bind.ts",
+    "../runtime/sql-result.ts",
+    "../runtime/env.ts",
+    "../runtime/ai-moderation.ts",
+    "../runtime/ai-embedding.ts",
+    "../runtime/app-settings.ts",
+    "../runtime/embeddings.ts",
+    "../runtime/storage.ts",
+    "../runtime/wanted.ts",
+    "../runtime/recommendations.ts",
+    "../runtime/im-push.ts",
+    "../runtime/im-admin.ts",
+    "../runtime/deal-lifecycle.ts",
+    "../runtime/deal-cases.ts",
+    "../runtime/subscriptions.ts",
+    "../runtime/subscription-config.ts"
+  ],
+  "references": [
+    {
+      "path": "../../packages/contracts"
+    },
+    {
+      "path": "../../packages/domain"
+    },
+    {
+      "path": "../../packages/shared"
+    }
+  ]
+}

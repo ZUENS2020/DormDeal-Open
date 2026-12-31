@@ -1,0 +1,60 @@
+{
+  "envId": "dormdeal-example-env",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    {
+      "name": "probe-identity",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 15
+    },
+    {
+      "name": "probe-ai",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 60
+    },
+    {
+      "name": "probe-mysql",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 20
+    },
+    {
+      "name": "probe-storage",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 20
+    },
+    {
+      "name": "miniapp-api",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 20
+    },
+    {
+      "name": "admin-api",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 20
+    },
+    {
+      "name": "worker",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 120
+    },
+    {
+      "name": "cron",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 30
+    },
+    {
+      "name": "webhook-ingress",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 15
+    }
+  ]
+}

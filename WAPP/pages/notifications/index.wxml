@@ -1,0 +1,39 @@
+<view class="page secondary-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+
+  <view class="notification-head__read" bindtap="onSettings" aria-role="button">微信消息提醒设置 ›</view>
+  <view class="notification-head">
+    <view>
+      <text class="notification-head__title">通知</text>
+      <text wx:if="{{unreadCount}}" class="notification-head__meta">{{unreadCount}} 条未读</text>
+    </view>
+    <button wx:if="{{unreadCount}}" class="notification-head__read" loading="{{readingAll}}" bindtap="onReadAll">全部已读</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel">
+    <page-state state="loading" title="正在读取通知" />
+  </view>
+  <view wx:elif="{{errorText}}" class="panel">
+    <page-state state="error" title="没能读到通知" description="{{errorText}}" action-text="重试" bind:action="onReload" />
+  </view>
+  <view wx:elif="{{items.length}}" class="notification-list">
+    <view wx:for="{{items}}" wx:key="notificationId" class="notification-row {{item.unread ? 'is-unread' : ''}}" data-id="{{item.notificationId}}" bindtap="onOpen" hover-class="notification-row--press" hover-stay-time="80">
+      <view class="notification-row__dot"></view>
+      <view class="notification-row__body">
+        <view class="notification-row__top">
+          <text class="notification-row__title">{{item.title}}</text>
+          <text class="notification-row__time">{{item.timeLabel}}</text>
+        </view>
+        <text class="notification-row__text">{{item.body}}</text>
+        <text wx:if="{{item.count > 1}}" class="notification-row__count">已聚合 {{item.count}} 条</text>
+      </view>
+    </view>
+    <text wx:if="{{loadingMore}}" class="notification-foot">正在加载…</text>
+    <text wx:elif="{{!nextCursor}}" class="notification-foot">没有更多通知了</text>
+  </view>
+  <view wx:else class="panel">
+    <page-state state="empty" title="还没有通知" description="匹配、议价、交易和认证进展会出现在这里。" />
+  </view>
+</view>

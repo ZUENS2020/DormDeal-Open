@@ -1,0 +1,13 @@
+---
+description: CloudBase 云函数与 MySQL 约定
+globs: cloudfunctions/**,cloudbase/**,packages/**
+alwaysApply: false
+---
+
+# 后端
+
+- 五个正式函数：`miniapp-api` `admin-api` `worker` `cron` `webhook-ingress`。部署前 `pnpm build:functions`。
+- `functionRootPath` 必须是仓库 `cloudfunctions` 的绝对路径。本环境不要强行 `type=HTTP`（缺 `scf_bootstrap`）。
+- SQL 只放 `cloudbase/mysql/`，只向前修。业务表 ADMINONLY。
+- 身份来自 `cloud.getWXContext()`；OpenID 不是业务主键。
+- 部署说明：`docs/runbooks/deploy.md`。

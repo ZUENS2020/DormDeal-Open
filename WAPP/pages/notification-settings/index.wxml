@@ -1,0 +1,7 @@
+<view class="page subscription-page"><nav-back/><nav-space/>
+  <text class="title">微信消息提醒</text><text class="muted">由你选择接收哪些提醒。拒绝或停用后，站内通知和交易功能仍可使用。</text>
+  <page-state wx:if="{{loading}}" state="loading" title="正在读取设置"/>
+  <page-state wx:elif="{{error}}" state="error" title="暂时无法读取" description="{{error}}" action-text="重试" bind:action="load"/>
+  <view wx:elif="{{!configured}}" class="panel">微信消息提醒尚未开通，你可以在通知中心查看进展。</view>
+  <block wx:else><view wx:for="{{items}}" wx:key="kind" class="panel"><text class="label">{{item.label}}</text><text class="muted">{{item.statusLabel}}</text><view class="actions"><dd-button loading="{{busy}}" data-kind="{{item.kind}}" bind:tap="onSubscribe">申请订阅</dd-button><dd-button variant="outline" data-kind="{{item.kind}}" bind:tap="onDisable">停用提醒</dd-button></view></view><text class="muted foot">微信一次性订阅需要你主动允许；发送后可再次申请。提醒只显示状态摘要，不包含聊天内容和联系方式。</text></block>
+</view>

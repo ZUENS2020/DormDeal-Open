@@ -1,0 +1,17 @@
+.publish-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 28rpx;
+}
+
+.publish-card__title {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.publish-card__desc {
+  color: var(--graphite);
+  font-size: 26rpx;
+  line-height: 1.55;
+}

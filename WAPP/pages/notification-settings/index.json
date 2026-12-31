@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "nav-back": "/components/nav-back/index",
+    "nav-space": "/components/nav-space/index",
+    "dd-button": "/components/button/index",
+    "page-state": "/components/page-state/index"
+  }
+}

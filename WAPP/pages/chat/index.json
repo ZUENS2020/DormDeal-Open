@@ -1,0 +1,13 @@
+{
+  "usingComponents": {
+    "icon": "/components/icon/index",
+    "dd-button": "/components/button/index",
+    "nav-back": "/components/nav-back/index",
+    "nav-space": "/components/nav-space/index",
+    "network-banner": "/components/network-banner/index",
+    "offer-panel": "/components/offer-panel/index",
+    "page-state": "/components/page-state/index"
+  },
+  "disableScroll": true,
+  "enablePullDownRefresh": true
+}

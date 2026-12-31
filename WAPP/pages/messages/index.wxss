@@ -1,0 +1,140 @@
+.messages-head {
+  display: flex;
+  min-height: 88rpx;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.messages-head .section-heading {
+  margin: 0;
+}
+
+.messages-head__notifications {
+  display: flex;
+  min-height: 72rpx;
+  align-items: center;
+  gap: 10rpx;
+  padding: 0 8rpx 0 20rpx;
+  color: var(--ink);
+  font-size: 26rpx;
+}
+
+.messages-head__notifications--press {
+  color: var(--accent);
+}
+
+.messages-head__badge {
+  min-width: 32rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 8rpx;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 20rpx;
+  line-height: 28rpx;
+  text-align: center;
+}
+
+.thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.thread {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: 16rpx;
+  padding: 12rpx 4rpx;
+  border-bottom: 1rpx solid rgba(45, 40, 35, 0.06);
+}
+
+.thread--press {
+  background: var(--subtle);
+}
+
+.thread__cover {
+  width: 96rpx;
+  height: 96rpx;
+  flex: none;
+  border-radius: 16rpx;
+  background: var(--sunken);
+}
+
+.thread__cover--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thread__body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.thread__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.thread__title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 28rpx;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thread__lock {
+  flex: none;
+  color: var(--moss);
+  font-size: 20rpx;
+}
+
+.thread__peer,
+.thread__school,
+.thread__preview {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 22rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thread__peer {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.thread__school {
+  color: var(--moss);
+}
+
+.thread__peer-link {
+  display: flex;
+  min-height: 72rpx;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.thread__avatar {
+  width: 40rpx;
+  height: 40rpx;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sunken);
+}
+
+.thread__avatar--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 22rpx;
+}

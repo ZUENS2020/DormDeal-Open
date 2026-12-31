@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "nav-back": "/components/nav-back/index",
+    "nav-space": "/components/nav-space/index",
+    "network-banner": "/components/network-banner/index",
+    "page-state": "/components/page-state/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 120
+}

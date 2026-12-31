@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "icon": "/components/icon/index",
+    "page-state": "/components/page-state/index",
+    "nav-space": "/components/nav-space/index",
+    "network-banner": "/components/network-banner/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

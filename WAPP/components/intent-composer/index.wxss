@@ -1,0 +1,47 @@
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  min-height: var(--tap);
+  padding: 0 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.composer--readonly {
+  transition: background-color var(--motion-fast) var(--motion-easing);
+}
+
+.composer--readonly:active {
+  background: var(--canvas);
+}
+
+.composer__input,
+.composer__placeholder {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-caption);
+  color: var(--ink);
+}
+
+.composer__placeholder {
+  color: var(--muted);
+}
+
+.composer__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: 0 -20rpx 0 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.composer__clear::after {
+  border: 0;
+}

@@ -1,0 +1,15 @@
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.reasons__item {
+  padding: 4rpx 10rpx;
+  border: 1rpx solid rgba(201, 108, 43, 0.38);
+  border-radius: 6rpx;
+  color: var(--attention);
+  font-size: 20rpx;
+  line-height: 1.4;
+  background: rgba(201, 108, 43, 0.06);
+}

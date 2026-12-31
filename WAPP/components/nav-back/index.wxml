@@ -1,0 +1,13 @@
+<view
+  class="nav-back"
+  style="top: {{statusBarHeight}}px; height: {{headerHeight}}px;"
+  bindtap="onBack"
+  hover-class="nav-back--press"
+  hover-stay-time="80"
+  aria-role="button"
+  aria-label="返回"
+>
+  <view class="nav-back__hit">
+    <icon name="{{icons.chevronLeft}}" size="40rpx" color="ink" />
+  </view>
+</view>

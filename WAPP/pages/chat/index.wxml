@@ -1,0 +1,139 @@
+<view class="page chat-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+
+  <view wx:if="{{missing}}" class="panel">
+    <page-state state="empty" title="会话不存在" description="可能已经关闭，回消息列表看看。" />
+  </view>
+  <view wx:elif="{{loading}}" class="panel">
+    <page-state state="loading" title="正在打开会话" />
+  </view>
+  <view wx:elif="{{errorText}}" class="panel">
+    <page-state state="error" title="没能打开会话" description="{{errorText}}" action-text="重试" bind:action="onReload" />
+  </view>
+  <block wx:else>
+    <view class="chat-header">
+      <view class="chat-peer" bindtap="onOpenPeer" hover-class="chat-peer--press" hover-stay-time="80" aria-role="button">
+        <view class="chat-peer__avatar" aria-hidden="true">
+          <image wx:if="{{peerAvatarUrl}}" class="chat-peer__avatar-img" src="{{peerAvatarUrl}}" mode="aspectFill" />
+          <text wx:else class="chat-peer__avatar-letter">{{peerInitial}}</text>
+        </view>
+        <view class="chat-peer__body">
+          <view class="chat-peer__top">
+            <text class="chat-peer__name">{{peerName}}</text>
+            <text wx:if="{{peerCampus}}" class="chat-peer__badge">{{peerCampus}}</text>
+          </view>
+          <text class="chat-peer__meta">{{peerMeta || '点击查看对方资料'}}</text>
+        </view>
+        <icon name="{{icons.arrow}}" size="28rpx" color="muted" />
+      </view>
+      <view bindtap="onOpenDeal" class="chat-listing" aria-role="button">面交与交易记录 ›</view>
+      <view class="chat-listing" bindtap="onOpenListing" hover-class="chat-listing--press" hover-stay-time="80">
+        <text class="chat-listing__title">{{context.listingTitle}}</text>
+        <text class="chat-listing__meta">{{context.confirmHint}}</text>
+      </view>
+      <view wx:if="{{offerStrip.visible}}" class="chat-offer">
+        <offer-panel status="{{offerStrip.statusText}}" tone="{{offerStrip.tone}}" price="{{offerStrip.amount}}" countdown="{{offerStrip.countdown}}" />
+        <view class="chat-offer__hint" wx:if="{{offerStrip.hint}}">{{offerStrip.hint}}</view>
+        <view class="chat-offer__actions">
+          <dd-button wx:if="{{offerStrip.canAccept}}" loading="{{offerBusy}}" bind:tap="onOfferAccept">接受</dd-button>
+          <dd-button wx:if="{{offerStrip.canCounter}}" variant="outline" loading="{{offerBusy}}" bind:tap="onOfferCounter">还价</dd-button>
+          <dd-button wx:if="{{offerStrip.canReject}}" variant="outline" loading="{{offerBusy}}" bind:tap="onOfferReject">拒绝</dd-button>
+          <dd-button wx:if="{{offerStrip.canWithdraw}}" variant="outline" loading="{{offerBusy}}" bind:tap="onOfferWithdraw">撤回</dd-button>
+        </view>
+      </view>
+      <view wx:if="{{offerStrip.createRow}}" class="chat-offer chat-offer--create">
+        <text class="chat-offer__hint">想谈价？直接出个价，对方接受后商品锁定给你们俩。</text>
+        <view class="chat-offer__actions">
+          <dd-button loading="{{offerBusy}}" bind:tap="onOfferCreate">出个价</dd-button>
+        </view>
+      </view>
+      <view class="chat-lock">
+        <view class="chat-lock__actions">
+          <dd-button wx:if="{{context.canCancel && context.locked}}" variant="outline" loading="{{busy}}" bind:tap="onCancel">取消锁定</dd-button>
+          <dd-button wx:elif="{{context.canCancel && !context.locked}}" variant="outline" loading="{{busy}}" bind:tap="onCancel">撤回确认</dd-button>
+          <dd-button wx:if="{{context.canConfirm}}" loading="{{busy}}" bind:tap="onConfirm">确认成交</dd-button>
+        </view>
+      </view>
+      <view wx:if="{{realtimeHint}}" class="chat-realtime">{{realtimeHint}}</view>
+    </view>
+
+    <scroll-view class="chat-stream" scroll-y scroll-into-view="{{anchor}}" scroll-with-animation>
+      <view class="chat-stream__inner">
+        <view wx:if="{{!messages.length}}" class="chat-empty">先打个招呼，方便当面成交。</view>
+        <view
+          wx:for="{{messages}}"
+          wx:key="messageId"
+          id="msg-{{item.messageId}}"
+          class="bubble-row {{item.mine ? 'bubble-row--mine' : 'bubble-row--peer'}}"
+        >
+          <view wx:if="{{!item.mine}}" class="bubble-avatar" aria-hidden="true">
+            <image wx:if="{{peerAvatarUrl}}" class="bubble-avatar__img" src="{{peerAvatarUrl}}" mode="aspectFill" />
+            <text wx:else>{{peerInitial}}</text>
+          </view>
+          <view class="bubble {{item.mine ? 'bubble--mine' : 'bubble--peer'}}">
+            <block wx:if="{{item.kind === 'image'}}">
+              <image
+                class="bubble__image"
+                src="{{item.mediaUrl || item.mediaPath}}"
+                mode="widthFix"
+                lazy-load
+                data-url="{{item.mediaUrl || item.mediaPath}}"
+                bindtap="onPreviewImage"
+              />
+              <text wx:if="{{item.body && item.body !== '[图片]'}}" class="bubble__caption">{{item.body}}</text>
+            </block>
+            <block wx:elif="{{item.kind === 'file'}}">
+              <view
+                class="bubble__file"
+                data-url="{{item.mediaUrl}}"
+                data-name="{{item.mediaName || item.body || '附件'}}"
+                bindtap="onOpenFile"
+                hover-class="bubble__file--press"
+                hover-stay-time="80"
+              >
+                <icon name="{{icons.paperclip}}" size="32rpx" color="{{item.mine ? 'surface' : 'ink'}}" />
+                <view class="bubble__file-meta">
+                  <text class="bubble__file-name">{{item.mediaName || item.body || '附件'}}</text>
+                  <text wx:if="{{item.mediaBytes}}" class="bubble__file-size">{{item.sizeLabel}}</text>
+                </view>
+              </view>
+            </block>
+            <text wx:else>{{item.body}}</text>
+          </view>
+          <view wx:if="{{item.mine}}" class="bubble-avatar bubble-avatar--mine" aria-hidden="true">
+            <image wx:if="{{myAvatarUrl}}" class="bubble-avatar__img" src="{{myAvatarUrl}}" mode="aspectFill" />
+            <text wx:else>{{myInitial}}</text>
+          </view>
+        </view>
+        <view id="chat-end" class="chat-end"></view>
+      </view>
+    </scroll-view>
+
+    <view class="chat-dock">
+      <view class="chat-composer">
+        <view class="chat-attach" bindtap="onPickImage" hover-class="chat-attach--press" hover-stay-time="80" aria-role="button" aria-label="发图片">
+          <icon name="{{icons.photo}}" size="36rpx" color="muted" />
+        </view>
+        <view class="chat-attach" bindtap="onPickFile" hover-class="chat-attach--press" hover-stay-time="80" aria-role="button" aria-label="发文件">
+          <icon name="{{icons.paperclip}}" size="36rpx" color="muted" />
+        </view>
+        <input
+          class="chat-input"
+          value="{{draft}}"
+          maxlength="500"
+          confirm-type="send"
+          hold-keyboard
+          adjust-position
+          placeholder="{{composerHint}}"
+          bindinput="onDraft"
+          bindconfirm="onSend"
+        />
+        <view class="chat-send" bindtap="onSend" hover-class="chat-send--press" hover-stay-time="80" aria-role="button" aria-label="发送">
+          <icon name="{{icons.send}}" size="36rpx" color="{{draft ? 'accent' : 'muted'}}" />
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

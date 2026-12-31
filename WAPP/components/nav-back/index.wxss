@@ -1,0 +1,19 @@
+.nav-back {
+  position: fixed;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+}
+
+.nav-back__hit {
+  display: flex;
+  width: var(--tap);
+  height: var(--tap);
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-back--press {
+  opacity: 0.64;
+}

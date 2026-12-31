@@ -1,0 +1,20 @@
+<view class="page">
+  <nav-back />
+  <nav-space />
+  <view class="page-header"><text class="title">领域组件</text></view>
+  <view class="section-heading section-heading--tight"><text>IntentComposer</text><text class="gallery-code">INPUT</text></view>
+  <intent-composer placeholder="想卖一本高数，或想收一台台灯" />
+  <view class="section-heading"><text>StatusBadge</text><text class="gallery-code">STATE</text></view>
+  <view class="gallery-row">
+    <status-badge text="筹备中" />
+    <status-badge text="本地演示" tone="attention" />
+    <status-badge text="已认证" tone="accent" />
+    <status-badge text="争议" tone="danger" />
+  </view>
+  <view class="section-heading"><text>ListingRow</text><text class="gallery-code">ROW</text></view>
+  <view class="gallery-list"><listing-row title="高等数学同济第七版" price="18" category="课本" campus="南校区" condition="八成新" description="少量笔记，可在竹园附近面交。" reasons="{{['同校区', '开学常用']}}" /></view>
+  <view class="section-heading"><text>OfferPanel</text><text class="gallery-code">OFFER</text></view>
+  <view class="gallery-list"><offer-panel status="{{offer.status}}" tone="{{offer.tone}}" price="{{offer.price}}" countdown="{{offer.countdown}}" /></view>
+  <view class="section-heading"><text>DealTimeline</text><text class="gallery-code">EVENTS</text></view>
+  <view class="gallery-list"><deal-timeline events="{{events}}" /></view>
+</view>

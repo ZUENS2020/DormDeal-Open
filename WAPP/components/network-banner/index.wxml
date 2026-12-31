@@ -1,0 +1,1 @@
+<view wx:if="{{offline}}" class="network" aria-role="alert"><icon name="{{icon}}" size="32rpx" color="danger" /><text class="network__text">网络已断开</text><button class="network__retry" disabled="{{busy}}" bindtap="onRetry">{{busy ? '检查中' : '重新连接'}}</button></view>

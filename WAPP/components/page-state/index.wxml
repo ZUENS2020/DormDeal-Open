@@ -1,0 +1,8 @@
+<view class="state state--{{state}}" aria-role="status" aria-label="{{title || titles[state]}}">
+  <view class="state__icon"><icon name="{{icons[state] || icons.empty}}" size="48rpx" color="{{state === 'error' || state === 'offline' ? 'danger' : 'muted'}}" /></view>
+  <view wx:if="{{state === 'loading'}}" class="state__skeleton" aria-hidden="true"><view /><view /></view>
+  <text class="state__title">{{title || titles[state]}}</text>
+  <text class="state__description">{{description || descriptions[state]}}</text>
+  <text wx:if="{{state === 'error' && requestId}}" class="state__reference" user-select>参考编号：{{requestId}}</text>
+  <view wx:if="{{actionText && state !== 'loading'}}" class="state__action"><dd-button variant="outline" loading="{{busy}}" disabled="{{busy}}" bind:tap="onAction">{{actionText}}</dd-button></view>
+</view>

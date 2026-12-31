@@ -1,0 +1,3 @@
+<view wx:if="{{reasons.length}}" class="reasons" aria-label="匹配理由">
+  <text wx:for="{{reasons}}" wx:key="*this" class="reasons__item">{{item}}</text>
+</view>

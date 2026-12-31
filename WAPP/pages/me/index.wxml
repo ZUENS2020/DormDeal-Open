@@ -1,0 +1,166 @@
+<view class="page me-page">
+  <nav-space />
+  <network-banner />
+
+  <view class="plinth identity">
+    <view class="identity__row">
+      <view class="identity__avatar-wrap">
+        <button
+          class="identity__avatar identity__avatar--btn"
+          open-type="chooseAvatar"
+          disabled="{{avatarSaving}}"
+          loading="{{avatarSaving}}"
+          bindchooseavatar="onChooseAvatar"
+          hover-class="identity__avatar--press"
+          hover-stay-time="80"
+          aria-label="选择微信头像"
+        >
+          <image wx:if="{{avatarUrl}}" class="identity__avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+          <icon wx:else name="{{icons.me}}" size="48rpx" color="accent" />
+        </button>
+      </view>
+      <view class="identity__body">
+        <view class="identity__name-row">
+          <text class="identity__name">{{nickname || '还没取昵称'}}</text>
+          <view class="identity__edit" bindtap="onEditNickname" hover-class="identity__edit--press" hover-stay-time="80" aria-role="button" aria-label="编辑昵称">
+            <icon name="{{icons.edit}}" size="28rpx" color="muted" />
+          </view>
+        </view>
+        <view class="identity__meta">
+          <view class="verified-badge {{verified ? '' : 'is-pending'}}">
+            <icon name="{{verified ? icons.verified : icons.lock}}" size="22rpx" color="{{verified ? 'moss' : 'muted'}}" />
+            <text>{{campus}} · {{schoolShortName}}</text>
+          </view>
+        </view>
+        <text class="identity__hint">{{cloudHint}}</text>
+        <text class="identity__hint identity__hint--soft">点左侧头像可选微信头像；点编辑可用微信昵称。</text>
+      </view>
+    </view>
+    <view wx:if="{{editing}}" class="identity__editor">
+      <form bindsubmit="onSaveNicknameForm">
+        <input
+          class="identity__input"
+          type="nickname"
+          name="nickname"
+          value="{{nicknameDraft}}"
+          bindinput="onNicknameInput"
+          maxlength="32"
+          placeholder="点这里可选用微信昵称"
+          aria-label="昵称"
+        />
+        <view class="identity__actions">
+          <view class="identity__action"><dd-button variant="outline" bind:tap="onCancelEdit">取消</dd-button></view>
+          <view class="identity__action identity__action--grow">
+            <button class="identity__save-btn" form-type="submit" loading="{{saving}}" disabled="{{saving}}">保存</button>
+          </view>
+        </view>
+      </form>
+    </view>
+  </view>
+
+  <view class="plinth ledger">
+    <view class="ledger__cell" bindtap="onOpenSelling" hover-class="ledger__cell--press" hover-stay-time="80" aria-role="button" aria-label="我发布的在售">
+      <text class="ledger__num">{{stats.selling}}</text>
+      <text class="ledger__label">在售</text>
+    </view>
+    <view class="ledger__cell" bindtap="onOpenDrafts" hover-class="ledger__cell--press" hover-stay-time="80" aria-role="button" aria-label="草稿箱">
+      <text class="ledger__num">{{stats.drafts}}</text>
+      <text class="ledger__label">草稿</text>
+    </view>
+    <view class="ledger__cell" bindtap="onOpenWanted" hover-class="ledger__cell--press" hover-stay-time="80" aria-role="button" aria-label="我的求购">
+      <text class="ledger__num">{{stats.wanted}}</text>
+      <text class="ledger__label">求购</text>
+    </view>
+    <view class="ledger__cell" bindtap="onOpenFavorites" hover-class="ledger__cell--press" hover-stay-time="80" aria-role="button" aria-label="收藏">
+      <text class="ledger__num">{{stats.saved}}</text>
+      <text class="ledger__label">收藏</text>
+    </view>
+  </view>
+
+  <view wx:if="{{stats.drafts > 0}}" class="well draft-banner" bindtap="onOpenDrafts" hover-class="draft-banner--press" hover-stay-time="80" aria-role="button">
+    <icon name="{{icons.edit}}" size="32rpx" color="attention" />
+    <view class="draft-banner__body">
+      <text class="draft-banner__title">有 {{stats.drafts}} 条未发完的草稿</text>
+      <text class="draft-banner__copy">发布页顶部也能切换草稿；点这里打开草稿箱。</text>
+    </view>
+    <icon name="{{icons.arrow}}" size="28rpx" color="muted" />
+  </view>
+
+  <view class="account-row" bindtap="onNotificationSettings" aria-role="button"><view class="account-row__body"><text class="account-row__title">微信消息提醒</text><text class="account-row__description">选择私信、面交和匹配提醒</text></view></view>
+  <view class="plinth me-list">
+    <view class="account-row" bindtap="onOpenProfile" hover-class="account-row--press" hover-stay-time="80" aria-role="button" aria-label="查看我的公开主页">
+      <icon name="{{icons.me}}" size="34rpx" color="accent" />
+      <view class="account-row__body">
+        <text class="account-row__title">我的公开主页</text>
+        <text class="account-row__description">查看公开在售与求购；草稿和私密信息不会展示</text>
+      </view>
+      <icon name="{{icons.arrow}}" size="28rpx" color="muted" />
+    </view>
+    <view class="account-row" bindtap="onOpenFavorites" hover-class="account-row--press" hover-stay-time="80" aria-role="button">
+      <icon name="{{icons.bookmark}}" size="34rpx" color="accent" />
+      <view class="account-row__body">
+        <text class="account-row__title">我的收藏</text>
+        <text class="account-row__description">{{stats.saved}} 条 · 已不可用内容仍会保留标记</text>
+      </view>
+      <icon name="{{icons.arrow}}" size="28rpx" color="muted" />
+    </view>
+    <view class="account-row" bindtap="onOpenHistory" hover-class="account-row--press" hover-stay-time="80" aria-role="button">
+      <icon name="{{icons.wanted}}" size="34rpx" color="moss" />
+      <view class="account-row__body">
+        <text class="account-row__title">浏览足迹</text>
+        <text class="account-row__description">{{stats.history}} 条 · 可随时清除</text>
+      </view>
+      <icon name="{{icons.arrow}}" size="28rpx" color="muted" />
+    </view>
+    <view class="account-row" bindtap="onOpenRecommendationSettings" hover-class="account-row--press" hover-stay-time="80" aria-role="button">
+      <icon name="{{icons.zap}}" size="34rpx" color="accent" />
+      <view class="account-row__body">
+        <text class="account-row__title">推荐设置</text>
+        <text class="account-row__description">控制个性化排序与查看行为说明</text>
+      </view>
+      <icon name="{{icons.arrow}}" size="28rpx" color="muted" />
+    </view>
+  </view>
+
+  <view class="plinth me-list">
+    <view class="account-row" bindtap="onPublishNew" hover-class="account-row--press" hover-stay-time="80" aria-role="button">
+      <icon name="{{icons.plus}}" size="34rpx" color="accent" />
+      <view class="account-row__body">
+        <text class="account-row__title">发布新闲置</text>
+        <text class="account-row__description">开一条新帖，不会覆盖草稿箱</text>
+      </view>
+      <icon name="{{icons.arrow}}" size="28rpx" color="muted" />
+    </view>
+    <view class="account-row" bindtap="onWantedNew" hover-class="account-row--press" hover-stay-time="80" aria-role="button">
+      <icon name="{{icons.radar}}" size="34rpx" color="accent" />
+      <view class="account-row__body">
+        <text class="account-row__title">发布新求购</text>
+        <text class="account-row__description">写预算和校区，广场里的人能看到</text>
+      </view>
+      <icon name="{{icons.arrow}}" size="28rpx" color="muted" />
+    </view>
+  </view>
+
+  <view class="plinth me-list">
+    <view class="account-row account-row--campus">
+      <view class="account-row__head">
+        <icon name="{{icons.building}}" size="34rpx" color="moss" />
+        <view class="account-row__body">
+          <text class="account-row__title">我的校区</text>
+          <text class="account-row__description">出售和求购广场都按这里展示</text>
+        </view>
+      </view>
+      <view class="seg campus-seg">
+        <view wx:for="{{campuses}}" wx:key="id" class="seg__item {{campusId === item.id ? 'is-active' : ''}}" data-id="{{item.id}}" bindtap="onCampus" hover-class="seg__item--press" hover-stay-time="80">{{item.name}}</view>
+      </view>
+    </view>
+    <view class="account-row" bindtap="onCampusAuth" hover-class="account-row--press" hover-stay-time="80" aria-role="button">
+      <icon name="{{icons.security}}" size="34rpx" color="accent" />
+      <view class="account-row__body">
+        <text class="account-row__title">{{campusActionTitle}}</text>
+        <text class="account-row__description">{{campusAuthHint}}</text>
+      </view>
+      <text class="tag">{{campus}}</text>
+    </view>
+  </view>
+</view>

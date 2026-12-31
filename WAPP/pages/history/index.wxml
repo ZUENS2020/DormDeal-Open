@@ -1,0 +1,28 @@
+<view class="page secondary-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+  <view class="history-head">
+    <view class="page-header history-head__copy">
+      <text class="eyebrow">RECENTLY VIEWED</text>
+      <text class="title">浏览足迹</text>
+      <text class="page-header__description">只记录你打开过的商品；关闭个性化后，足迹仍然可用。</text>
+    </view>
+    <view wx:if="{{groups.length}}" class="history-clear" bindtap="onClear" aria-role="button">{{clearing ? '清除中' : '清除'}}</view>
+  </view>
+
+  <view wx:if="{{offline}}" class="panel"><page-state state="offline" action-text="重试" bind:action="onReload" /></view>
+  <view wx:elif="{{loading}}" class="panel"><page-state state="loading" title="正在读取足迹" /></view>
+  <view wx:elif="{{errorText}}" class="panel"><page-state state="error" title="没能读到足迹" description="{{errorText}}" action-text="重试" bind:action="onReload" /></view>
+  <view wx:elif="{{groups.length}}" class="history-groups">
+    <view wx:for="{{groups}}" wx:key="key" class="history-group">
+      <text class="history-group__date">{{item.label}}</text>
+      <view class="history-group__items">
+        <view wx:for="{{item.items}}" wx:for-item="row" wx:key="id" class="history-row {{row.availability === 'unavailable' ? 'is-unavailable' : ''}}">
+          <listing-row card-id="{{row.id}}" bind:open="onOpen" embedded="{{true}}" title="{{row.title}}" price="{{row.price}}" location="{{row.location}}" hint="{{row.viewedLabel}} · {{row.availabilityLabel}}" image="{{row.image}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="panel"><page-state state="empty" title="还没有浏览足迹" description="打开商品详情后会按日期留在这里。" /></view>
+</view>

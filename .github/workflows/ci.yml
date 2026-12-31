@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  miniapp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: WAPP/package-lock.json
+      # WAPP/package-lock.json is generated with npm 10 (Node 22). npm 11
+      # omits overridden nested versions and npm 10 `ci` then fails.
+      - run: npm install -g npm@10.9.2
+      - run: npm ci
+        working-directory: WAPP
+      - run: npm run check
+        working-directory: WAPP
+
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:deps
+      - run: pnpm typecheck
+      - run: pnpm typecheck:functions
+      - run: pnpm lint
+      - run: pnpm test:coverage
+      - run: pnpm build:functions
+      - run: pnpm secret-scan
+
+  mysql-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: dormdeal_test
+          MYSQL_DATABASE: dormdeal_test_seed
+          TZ: UTC
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pdormdeal_test --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DORMDEAL_MYSQL_HOST: 127.0.0.1
+      DORMDEAL_MYSQL_PORT: 3306
+      DORMDEAL_MYSQL_USER: root
+      DORMDEAL_MYSQL_PASSWORD: dormdeal_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:mysql

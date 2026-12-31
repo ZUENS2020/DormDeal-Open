@@ -1,0 +1,50 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@dormdeal/contracts": ["../../packages/contracts/src/index.ts"],
+      "@dormdeal/domain": ["../../packages/domain/src/index.ts"],
+      "@dormdeal/shared": ["../../packages/shared/src/index.ts"],
+      "@dormdeal/runtime": ["../runtime/mysql.ts"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "../runtime/ambient.d.ts",
+    "../runtime/mysql.ts",
+    "../runtime/ai-jobs.ts",
+    "../runtime/profiles.ts",
+    "../runtime/listings.ts",
+    "../runtime/env.ts",
+    "../runtime/sql-bind.ts",
+    "../runtime/sql-result.ts",
+    "../runtime/app-settings.ts",
+    "../runtime/ai-embedding.ts",
+    "../runtime/embeddings.ts",
+    "../runtime/wanted.ts",
+    "../runtime/storage.ts",
+    "../runtime/school-places.ts",
+    "../runtime/campus-ids.ts",
+    "../runtime/im-deal.ts",
+    "../runtime/reports.ts",
+    "../runtime/recommendations.ts",
+    "../runtime/deal-lifecycle.ts",
+    "../runtime/deal-cases.ts",
+    "../runtime/subscriptions.ts",
+    "../runtime/subscription-config.ts"
+  ],
+  "references": [
+    {
+      "path": "../../packages/contracts"
+    },
+    {
+      "path": "../../packages/domain"
+    },
+    {
+      "path": "../../packages/shared"
+    }
+  ]
+}

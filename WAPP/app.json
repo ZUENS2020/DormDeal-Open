@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/messages/index",
+    "pages/me/index",
+    "pages/my-listings/index",
+    "pages/my-wanted/index",
+    "pages/favorites/index",
+    "pages/history/index",
+    "pages/recommendation-settings/index",
+    "pages/wanted/index",
+    "pages/publish/index",
+    "pages/search/index",
+    "pages/listing-detail/index",
+    "pages/user-profile/index",
+    "pages/notifications/index",
+    "pages/chat/index",
+    "pages/listing-editor/index",
+    "pages/wanted-editor/index",
+    "pages/report/index",
+    "pages/appeal/index",
+    "pages/deal/index",
+    "pages/notification-settings/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#FEF9F1",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FEF9F1",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8C887F",
+    "selectedColor": "#BD5338",
+    "backgroundColor": "#FAF9F6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/messages/index",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {},
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

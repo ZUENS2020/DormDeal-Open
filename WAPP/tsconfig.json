@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2016",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": ["ES2018"],
+    "skipLibCheck": true,
+    "types": ["miniprogram-api-typings"]
+  },
+  "include": [
+    "app.ts",
+    "components/**/*.ts",
+    "pages/**/*.ts",
+    "custom-tab-bar/**/*.ts",
+    "utils/**/*.ts",
+    "services/**/*.ts",
+    "stores/**/*.ts",
+    "design/**/*.ts",
+    "mocks/**/*.ts"
+  ],
+  "exclude": ["node_modules", "miniprogram_npm", "test-results"]
+}

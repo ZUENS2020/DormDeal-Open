@@ -1,0 +1,16 @@
+.inv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 8rpx 0 24rpx;
+}
+
+.inv-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx;
+  border: 1rpx solid rgba(45, 40, 35, 0.1);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--raise);
+}

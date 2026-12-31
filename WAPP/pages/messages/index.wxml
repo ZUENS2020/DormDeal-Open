@@ -1,0 +1,59 @@
+<view class="page">
+  <nav-space />
+  <network-banner />
+  <view class="messages-head">
+    <view class="section-heading"><text>会话</text></view>
+    <view class="messages-head__notifications" bindtap="onOpenNotifications" hover-class="messages-head__notifications--press" hover-stay-time="80" aria-role="button">
+      <text>通知</text>
+      <text wx:if="{{notificationUnread}}" class="messages-head__badge">{{notificationUnread > 99 ? '99+' : notificationUnread}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{pageState === 'offline'}}" class="panel">
+    <page-state state="offline" action-text="检查网络" busy="{{checking}}" bind:action="onRetry" />
+  </view>
+  <view wx:elif="{{loading}}" class="panel">
+    <page-state state="loading" title="正在读取会话" />
+  </view>
+  <view wx:elif="{{errorText}}" class="panel">
+    <page-state state="error" title="没能读到会话" description="{{errorText}}" action-text="重试" bind:action="onReload" />
+  </view>
+  <view wx:elif="{{threads.length}}" class="thread-list">
+    <view
+      wx:for="{{threads}}"
+      wx:key="contextId"
+      class="thread"
+      data-id="{{item.contextId}}"
+      bindtap="onOpen"
+      hover-class="thread--press"
+      hover-stay-time="80"
+    >
+      <image wx:if="{{item.image}}" class="thread__cover" src="{{item.image}}" mode="aspectFill" />
+      <view wx:else class="thread__cover thread__cover--empty">
+        <icon name="{{icons.photo}}" size="36rpx" color="muted" />
+      </view>
+      <view class="thread__body">
+        <view class="thread__top">
+          <text class="thread__title">{{item.listingTitle}}</text>
+          <text wx:if="{{item.locked}}" class="thread__lock">已锁定</text>
+        </view>
+        <view class="thread__peer-link" data-id="{{item.contextId}}" catchtap="onOpenPeer" aria-role="button" aria-label="查看{{item.peerName}}的主页">
+          <image wx:if="{{item.peerAvatar}}" class="thread__avatar" src="{{item.peerAvatar}}" mode="aspectFill" data-id="{{item.contextId}}" data-avatar="{{item.peerAvatar}}" binderror="onPeerAvatarError" />
+          <view wx:else class="thread__avatar thread__avatar--fallback">{{item.peerInitial}}</view>
+          <text class="thread__peer">{{item.peerName}}<text wx:if="{{item.peerCampus}}"> · {{item.peerCampus}}</text></text>
+        </view>
+        <text wx:if="{{item.peerMeta}}" class="thread__school">{{item.peerMeta}}</text>
+        <text class="thread__preview">{{item.lastBody || '还没有消息'}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="panel">
+    <page-state
+      state="empty"
+      title="还没有会话"
+      description="在闲置或求购详情里点「聊一聊」，双方确认后只锁定状态，钱货线下当面完成。"
+      action-text="回广场看看"
+      bind:action="onHome"
+    />
+  </view>
+</view>

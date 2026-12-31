@@ -1,0 +1,28 @@
+<view class="fab-dial {{open ? 'is-open' : ''}}">
+  <view class="fab-dial__mask" catchtap="onMask" aria-hidden="{{!open}}" />
+  <view class="fab-dial__stack">
+    <view class="fab-dial__action" data-kind="want" catchtap="onAction" aria-role="button" aria-label="发布求购">
+      <text class="fab-dial__label">发布求购</text>
+      <view class="fab-dial__mini">
+        <icon name="{{icons.megaphone}}" size="36rpx" color="accent" />
+      </view>
+    </view>
+    <view class="fab-dial__action" data-kind="sell" catchtap="onAction" aria-role="button" aria-label="发布商品">
+      <text class="fab-dial__label">发布商品</text>
+      <view class="fab-dial__mini">
+        <icon name="{{icons.camera}}" size="36rpx" color="accent" />
+      </view>
+    </view>
+    <view
+      class="fab-dial__main"
+      catchtap="onToggle"
+      hover-class="fab-dial__main--hover"
+      aria-role="button"
+      aria-label="{{open ? '关闭发布菜单' : '打开发布菜单'}}"
+    >
+      <view class="fab-dial__plus">
+        <icon name="{{icons.plus}}" size="44rpx" color="surface" />
+      </view>
+    </view>
+  </view>
+</view>

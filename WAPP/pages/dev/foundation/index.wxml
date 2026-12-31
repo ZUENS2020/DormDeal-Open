@@ -1,0 +1,8 @@
+<view class="page">
+  <nav-back />
+  <nav-space />
+  <view class="page-header"><text class="title">基础能力验收</text></view>
+  <view class="scenario-buttons"><button data-scenario="success" bindtap="onScenario">成功</button><button data-scenario="error" bindtap="onScenario">错误</button><button data-scenario="offline" bindtap="onScenario">离线</button><button data-scenario="timeout" bindtap="onScenario">超时</button><button data-scenario="malformed" bindtap="onScenario">错误协议</button></view>
+  <view class="panel"><page-state state="{{state}}" title="{{title}}" description="{{description}}" request-id="{{requestId}}" action-text="{{state === 'error' || state === 'offline' ? '重试' : ''}}" bind:action="onRetry" /></view>
+  <text class="hint profile-id" user-select>{{profileId}}</text>
+</view>

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "nav-back": "/components/nav-back/index",
+    "nav-space": "/components/nav-space/index"
+  }
+}

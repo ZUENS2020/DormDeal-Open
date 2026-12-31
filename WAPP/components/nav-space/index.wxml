@@ -1,0 +1,1 @@
+<view class="nav-space" style="height: {{navBarHeight}}px;" aria-hidden="true"></view>

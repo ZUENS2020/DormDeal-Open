@@ -1,0 +1,132 @@
+<view class="page editor-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+  <view class="workflow" aria-label="求购意图进度">
+    <view class="workflow__step {{phase === 'compose' ? 'is-active' : 'is-complete'}}">
+      <view class="workflow__dot">1</view>
+      <text class="workflow__label">描述</text>
+    </view>
+    <view class="workflow__line {{phase === 'compose' ? '' : 'is-done'}}" />
+    <view class="workflow__step {{phase === 'review' ? 'is-active' : phase === 'saved' ? 'is-complete' : ''}}">
+      <view class="workflow__dot">2</view>
+      <text class="workflow__label">确认</text>
+    </view>
+    <view class="workflow__line {{phase === 'saved' ? 'is-done' : ''}}" />
+    <view class="workflow__step {{phase === 'saved' ? 'is-active' : ''}}">
+      <view class="workflow__dot">3</view>
+      <text class="workflow__label">完成</text>
+    </view>
+  </view>
+
+  <block wx:if="{{phase === 'compose'}}">
+    <view class="section-heading section-heading--tight"><text>需求描述</text></view>
+    <view class="compose-panel">
+      <view class="field-heading"><text class="field-label">标题</text><text class="field-count">{{title.length}} / 36</text></view>
+      <input class="title-input" value="{{title}}" bindinput="onTitleInput" maxlength="36" placeholder="例如：求购高数同济第七版" aria-label="求购标题" />
+      <text wx:if="{{titleError}}" class="field-error">{{titleError}}</text>
+    </view>
+    <view class="compose-panel">
+      <view class="field-heading"><text class="field-label">详情</text><text class="field-count">{{description.length}} / 180</text></view>
+      <textarea value="{{description}}" bindinput="onDescriptionInput" maxlength="180" auto-height placeholder="版本、成色、急需程度，写清楚你想要什么样的" aria-label="需求详情" />
+    </view>
+    <view class="budget-field">
+      <text>最高预算</text>
+      <view class="price-input">
+        <input type="digit" value="{{budget}}" bindinput="onBudgetInput" placeholder="可稍后补充" aria-label="最高预算" />
+        <text>¥</text>
+      </view>
+    </view>
+    <text wx:if="{{budgetError}}" class="field-error field-error--block">{{budgetError}}</text>
+    <view class="compose-panel">
+      <view class="field-heading"><text class="field-label">参考图片</text><text class="field-count">{{media.length}} / 6 · 可选</text></view>
+      <view class="media-grid">
+        <view wx:for="{{media}}" wx:key="mediaId" class="media-cell">
+          <image class="media-cell__fill" src="{{item.path}}" mode="aspectFill" />
+          <view class="media-remove" data-index="{{index}}" catchtap="onRemoveMedia" aria-role="button" aria-label="删除这张参考图"><view class="media-remove__mark"><icon name="{{icons.close}}" size="20rpx" color="surface" /></view></view>
+        </view>
+        <view wx:if="{{media.length < 6}}" class="media-cell" bindtap="onChooseMedia" aria-role="button" aria-label="添加参考图片">
+          <view class="media-cell__fill media-add"><icon name="{{icons.photo}}" size="40rpx" color="muted" /><text>想要的样子</text></view>
+        </view>
+      </view>
+    </view>
+    <view class="compose-panel">
+      <view class="field-heading"><text class="field-label">校区</text></view>
+      <view class="chip-row"><view wx:for="{{campuses}}" wx:key="*this" data-value="{{item}}" bindtap="onCampus" class="chip {{campus === item ? 'chip--active' : ''}}" hover-class="chip--hover">{{item}}</view></view>
+      <view class="field-heading"><text class="field-label">常用地址</text><text class="field-hint">手输，可保存</text></view>
+      <input class="place-input" value="{{meetupNote}}" bindinput="onMeetupInput" maxlength="40" placeholder="例如：丁香2号楼下、竹园大厅" aria-label="常用地址" />
+      <view wx:if="{{meetupNote}}" class="save-place" bindtap="onSavePlace" aria-role="button">保存这个地址，下次直接选</view>
+      <view wx:if="{{savedPlaces.length}}" class="chip-row chip-row--scroll">
+        <view wx:for="{{savedPlaces}}" wx:key="id" class="chip {{meetupNote === item.name ? 'chip--active' : ''}}" data-name="{{item.name}}" bindtap="onPickSaved">{{item.name}}</view>
+      </view>
+    </view>
+    <view class="editor-action-bar"><dd-button id="wanted-arrange" bind:tap="onNext">下一步</dd-button></view>
+  </block>
+
+  <block wx:elif="{{phase === 'review'}}">
+    <view class="section-heading section-heading--tight"><text>确认即将求购</text><text class="tag">可编辑</text></view>
+    <view wx:if="{{media.length}}" class="compose-panel">
+      <view class="field-heading"><text class="field-label">参考图片</text><text class="field-count">本机预览</text></view>
+      <view class="media-grid">
+        <view wx:for="{{media}}" wx:key="mediaId" class="media-cell">
+          <image class="media-cell__fill" src="{{item.path}}" mode="aspectFill" />
+        </view>
+      </view>
+    </view>
+    <view class="form-panel">
+      <view class="form-field">
+        <text>标题</text>
+        <input value="{{title}}" bindinput="onTitleInput" maxlength="36" aria-label="需求标题" />
+      </view>
+      <text wx:if="{{titleError}}" class="field-error field-error--inset">{{titleError}}</text>
+      <view class="form-field form-field--stack">
+        <text>详情</text>
+        <textarea value="{{description}}" bindinput="onDescriptionInput" maxlength="180" auto-height aria-label="需求详情" />
+      </view>
+      <view class="form-field">
+        <text>预算</text>
+        <view class="price-input">
+          <input type="digit" value="{{budget}}" bindinput="onBudgetInput" placeholder="不限" aria-label="最高预算" />
+          <text>¥</text>
+        </view>
+      </view>
+      <text wx:if="{{budgetError}}" class="field-error field-error--inset">{{budgetError}}</text>
+      <view class="form-field form-field--stack">
+        <text>校区</text>
+        <view class="chip-row"><view wx:for="{{campuses}}" wx:key="*this" data-value="{{item}}" bindtap="onCampus" class="chip {{campus === item ? 'chip--active' : ''}}" hover-class="chip--hover">{{item}}</view></view>
+      </view>
+      <view class="form-field form-field--stack">
+        <text>地址</text>
+        <input class="place-input" value="{{meetupNote}}" bindinput="onMeetupInput" maxlength="40" placeholder="可选" aria-label="常用地址" />
+        <view wx:if="{{savedPlaces.length}}" class="chip-row chip-row--scroll">
+          <view wx:for="{{savedPlaces}}" wx:key="id" class="chip {{meetupNote === item.name ? 'chip--active' : ''}}" data-name="{{item.name}}" bindtap="onPickSaved">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+    <text wx:if="{{saveError}}" class="field-error field-error--block">{{saveError}}</text>
+    <view class="editor-action-bar action-row">
+      <view class="action-item"><dd-button id="wanted-edit" variant="outline" bind:tap="onEdit"><view class="button-content"><icon name="{{icons.edit}}" size="26rpx" color="accent" /><text>返回修改</text></view></dd-button></view>
+      <view class="action-item action-grow"><dd-button id="wanted-save" loading="{{saving}}" bind:tap="onSave">确认求购</dd-button></view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="success-panel">
+      <view class="success-panel__mark"><icon name="{{icons.verified}}" size="42rpx" color="accent" /></view>
+      <text class="success-panel__title">{{statusText || '求购已保存'}}</text>
+      <text class="success-panel__description">{{feedbackMessage || (listed ? '会按你的预算和地点去匹配闲置。' : '连上网后再发布，才会出现在求购广场。')}}</text>
+      <view wx:if="{{media.length}}" class="summary-thumbs">
+        <image wx:for="{{media}}" wx:key="mediaId" class="summary-thumb" src="{{item.path}}" mode="aspectFill" />
+      </view>
+      <view class="summary-column">
+        <text>{{title}}</text>
+        <text class="summary-price">{{budget ? '预算 ¥' + budget : '预算不限'}}</text>
+        <text>{{campus}}{{meetupNote ? ' · ' + meetupNote : ''}}</text>
+      </view>
+    </view>
+    <view class="editor-action-bar action-row">
+      <view class="action-item"><dd-button variant="ghost" bind:tap="onAgain">再创建一条</dd-button></view>
+      <view class="action-item action-grow"><dd-button id="wanted-done" bind:tap="onDone">返回首页</dd-button></view>
+    </view>
+  </block>
+</view>

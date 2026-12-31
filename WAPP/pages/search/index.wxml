@@ -1,0 +1,71 @@
+<view class="page search-page {{entered ? 'is-entered' : ''}}">
+  <nav-space />
+  <network-banner />
+  <view class="search-hero">
+    <view class="search-box">
+      <icon name="{{icons.wanted}}" size="32rpx" color="accent" />
+      <input
+        class="search-box__field"
+        value="{{query}}"
+        focus="{{inputFocus}}"
+        confirm-type="search"
+        hold-keyboard
+        placeholder="{{searchPlaceholder}}"
+        aria-label="{{searchPlaceholder}}"
+        bindinput="onQueryInput"
+        bindconfirm="onConfirm"
+      />
+      <view wx:if="{{hasQuery}}" class="search-box__clear" bindtap="onClear" aria-role="button" aria-label="清空搜索">
+        <icon name="{{icons.close}}" size="28rpx" color="muted" />
+      </view>
+    </view>
+    <view class="search-cancel" bindtap="onCancel" hover-class="search-cancel--press" hover-stay-time="80" aria-role="button" aria-label="取消搜索">取消</view>
+  </view>
+
+  <view class="seg">
+    <view class="seg__item {{plaza === 'sell' ? 'is-active' : ''}}" data-plaza="sell" bindtap="onPlaza">出售</view>
+    <view class="seg__item {{plaza === 'want' ? 'is-active' : ''}}" data-plaza="want" bindtap="onPlaza">求购</view>
+  </view>
+
+  <view class="filter-group">
+    <text class="filter-label">校区</text>
+    <view class="chip-row chip-row--wrap">
+      <view wx:for="{{campuses}}" wx:key="*this" data-value="{{item}}" bindtap="onCampus" class="chip {{campus === item ? 'chip--active' : ''}}" hover-class="chip--hover">{{item}}</view>
+    </view>
+  </view>
+
+  <block wx:if="{{!hasQuery}}">
+    <view wx:if="{{history.length}}" class="search-idle">
+      <view class="search-idle__head">
+        <text>最近搜过</text>
+        <view class="search-idle__clear" bindtap="onClearHistory" aria-role="button" aria-label="清空搜索历史">清空</view>
+      </view>
+      <view class="chip-row chip-row--wrap">
+        <view wx:for="{{history}}" wx:key="*this" class="history-chip">
+          <text class="history-chip__text" data-query="{{item}}" bindtap="onHistory">{{item}}</text>
+          <view class="history-chip__remove" data-query="{{item}}" bindtap="onRemoveHistory" aria-role="button" aria-label="删除 {{item}}">
+            <icon name="{{icons.close}}" size="22rpx" color="muted" />
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="search-idle search-idle--hint">
+      <text>输入关键词后点键盘搜索。语义匹配，不必写全称。</text>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{searching && !results.length}}" class="panel"><page-state state="loading" title="正在搜索" description="按语义匹配闲置和求购。" /></view>
+    <block wx:elif="{{results.length}}">
+      <view class="result-heading"><text>{{results.length}} 件结果</text><text>{{rankingLabel}}</text></view>
+      <view class="result-list">
+        <view wx:for="{{results}}" wx:key="id" class="search-result">
+          <listing-row card-id="{{item.id}}" bind:open="onOpenCard" title="{{item.title}}" price="{{item.price}}" campus="{{item.campusName}}" location="{{item.meetupNote || item.meetupSpotName || item.campusName}}" description="{{item.description}}" image="{{item.image}}" />
+        </view>
+      </view>
+    </block>
+    <view wx:else class="panel"><page-state state="empty" title="没有找到对应闲置" description="换个说法再搜，或把它发布成持续求购。" action-text="发布求购" bind:action="onCreateWanted" /></view>
+  </block>
+
+  <view class="sticky-action"><dd-button variant="outline" bind:tap="onCreateWanted"><view class="button-content"><icon name="{{icons.publish}}" size="28rpx" color="accent" /><text>没有合适的？发布求购</text></view></dd-button></view>
+</view>

@@ -1,0 +1,122 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+/package-lock.json
+yarn.lock
+npm-shrinkwrap.json
+!WAPP/package-lock.json
+
+# Build output
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vite/
+*.tsbuildinfo
+
+# Logs & debug
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# Test & coverage
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# Environment & secrets（切勿提交真实密钥）
+.env
+.env.*
+!.env.example
+
+# CloudBase
+.tcb/
+cloudbaserc.local.json
+cloudbaserc.*.json
+
+# WeChat Mini Program
+miniprogram_npm/
+**/miniprogram_npm/
+**/project.private.config.json
+
+# AI agent skills
+# `.agents/` 可能包含本地通过工具安装的缓存/技能，默认忽略；
+# 只放行 DormDeal 自维护、Cursor/Codex 共用的 repo skills。
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/dormdeal-miniapp/
+!.agents/skills/dormdeal-miniapp/**
+!.agents/skills/dormdeal-platform/
+!.agents/skills/dormdeal-platform/**
+!.agents/skills/dormdeal-feature-delivery/
+!.agents/skills/dormdeal-feature-delivery/**
+!.agents/skills/dormdeal-contract-change/
+!.agents/skills/dormdeal-contract-change/**
+!.agents/skills/dormdeal-db-change/
+!.agents/skills/dormdeal-db-change/**
+!.agents/skills/dormdeal-state-machine/
+!.agents/skills/dormdeal-state-machine/**
+!.agents/skills/dormdeal-quality-gate/
+!.agents/skills/dormdeal-quality-gate/**
+!.agents/skills/dormdeal-release-staging/
+!.agents/skills/dormdeal-release-staging/**
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+* 2.png
+* 2.jpg
+* 2.jpeg
+* 2.ts
+* 2.tsx
+* 2.json
+* 2.wxml
+* 2.wxss
+docs/DormDeal.pdf
+
+# IDE / editors
+.idea/
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+!.cursor/hooks.json
+!.cursor/hooks/
+!.cursor/hooks/**
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+.cache/
+
+# TypeScript / function bundles
+# Official functions: esbuild 产物（pnpm build:functions）。probe-*/index.js 是手写源码，必须入库。
+packages/*/dist/
+apps/admin-web/dist/
+cloudfunctions/miniapp-api/index.js
+cloudfunctions/admin-api/index.js
+cloudfunctions/worker/index.js
+cloudfunctions/cron/index.js
+cloudfunctions/webhook-ingress/index.js
+cloudfunctions/*/dist/
+cloudfunctions/runtime/*.js
+cloudfunctions/runtime/*.js.map
+cloudfunctions/runtime/*.d.ts
+!cloudfunctions/runtime/ambient.d.ts

@@ -1,0 +1,31 @@
+<view class="page secondary-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+  <view class="seg">
+    <view class="seg__item {{tab === 'open' ? 'is-active' : ''}}" data-id="open" bindtap="onTab" hover-class="seg__item--press" hover-stay-time="80">求购中{{counts.open ? ' ' + counts.open : ''}}</view>
+    <view class="seg__item {{tab === 'closed' ? 'is-active' : ''}}" data-id="closed" bindtap="onTab" hover-class="seg__item--press" hover-stay-time="80">已结束{{counts.closed ? ' ' + counts.closed : ''}}</view>
+  </view>
+  <view wx:if="{{loading}}" class="panel"><page-state state="loading" title="正在读取求购" /></view>
+  <view wx:elif="{{errorText}}" class="panel">
+    <page-state state="error" title="没能读到求购" description="{{errorText}}" action-text="重试" bind:action="onReload" />
+  </view>
+  <view wx:elif="{{items.length}}" class="inv-list">
+    <view wx:for="{{items}}" wx:key="id" class="inv-card">
+      <listing-row
+        card-id="{{item.id}}"
+        bind:open="onOpen"
+        layout="row"
+        embedded="{{true}}"
+        title="{{item.title}}"
+        price="{{item.price}}"
+        location="{{item.location}}"
+        hint="{{item.statusLabel}}"
+        image="{{item.image}}"
+      />
+    </view>
+  </view>
+  <view wx:else class="panel">
+    <page-state state="empty" title="{{emptyTitle}}" description="{{emptyDescription}}" action-text="{{tab === 'open' ? '发布新求购' : ''}}" bind:action="onEmptyAction" />
+  </view>
+</view>

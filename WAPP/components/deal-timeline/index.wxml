@@ -1,0 +1,9 @@
+<view class="timeline">
+  <view wx:for="{{events}}" wx:key="id" class="timeline__item">
+    <text class="timeline__time mono">{{item.time}}</text>
+    <view class="timeline__body">
+      <text class="timeline__title">{{item.title}}</text>
+      <text class="timeline__actor">{{item.actor}}</text>
+    </view>
+  </view>
+</view>

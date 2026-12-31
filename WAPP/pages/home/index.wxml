@@ -1,0 +1,104 @@
+<view class="page home-page">
+  <view
+    class="home-top"
+    style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px; padding-right: {{navPadRight}}px;"
+  >
+    <view class="home-brand">
+      <text class="home-brand__name">DormDeal</text>
+      <view class="verified-badge {{verified ? '' : 'is-pending'}}">
+        <icon name="{{verified ? icons.verified : icons.lock}}" size="22rpx" color="{{verified ? 'moss' : 'muted'}}" />
+        <text>{{verified ? schoolShortName + '认证' : '未认证'}}</text>
+      </view>
+    </view>
+    <view class="home-brand__loc" bindtap="onOpenSettings" aria-role="button" aria-label="去我的设定校区">
+      <icon name="{{icons.location}}" size="24rpx" color="moss" />
+      <text>{{locationLabel}}</text>
+    </view>
+  </view>
+  <network-banner />
+
+  <view class="seg">
+    <view class="seg__item {{plaza === 'sell' ? 'is-active' : ''}}" data-plaza="sell" bindtap="onPlaza">出售</view>
+    <view class="seg__item {{plaza === 'want' ? 'is-active' : ''}}" data-plaza="want" bindtap="onPlaza">求购</view>
+  </view>
+
+  <view
+    class="search-entry {{searchPressed ? 'search-entry--active' : ''}}"
+    hover-class="search-entry--active"
+    hover-stay-time="80"
+    bindtap="onOpenSearch"
+    aria-role="button"
+    aria-label="{{searchPlaceholder}}"
+  >
+    <icon name="{{icons.wanted}}" size="32rpx" color="muted" />
+    <text class="search-entry__label">{{searchPlaceholder}}</text>
+  </view>
+
+  <view wx:if="{{pageState === 'offline'}}" class="panel"><page-state state="offline" action-text="检查网络" busy="{{checking}}" bind:action="onRetry" /></view>
+  <view wx:elif="{{feedError && !feed.length}}" class="panel"><page-state state="error" title="暂时没能加载广场" description="推荐服务没有返回结果。" action-text="重试" bind:action="onFeedRetry" /></view>
+  <block wx:elif="{{feed.length}}">
+    <view class="home-ranking">
+      <text class="home-ranking__title">{{rankingLabel}}</text>
+      <text class="home-ranking__hint">{{rankingHint}}</text>
+    </view>
+    <view class="home-grid">
+    <view wx:for="{{feed}}" wx:key="id" class="home-grid__item" hover-class="home-grid__item--press" hover-stay-time="80">
+      <listing-row card-id="{{item.id}}" bind:open="onOpenCard" bind:hide="onHideCard" hideable="{{true}}" hiding="{{item.hiding}}" layout="tile" title="{{item.title}}" price="{{item.price}}" originalPrice="{{item.originalPrice}}" location="{{item.locationLabel}}" hint="{{item.hint}}" badge="{{item.badge}}" tone="{{item.tone}}" image="{{item.image}}" reasons="{{item.reasons}}" />
+    </view>
+    </view>
+  </block>
+  <view wx:elif="{{searching}}" class="home-grid" aria-role="status" aria-label="正在加载商品">
+    <view wx:for="{{skeletonTiles}}" wx:key="*this" class="home-skel"></view>
+  </view>
+  <view wx:else class="panel"><page-state state="empty" title="{{emptyTitle}}" description="换个校区看看，或先发布一条需求。" /></view>
+
+  <view class="home-trust well">
+    <icon name="{{icons.security}}" size="36rpx" color="moss" />
+    <view class="home-trust__body">
+      <text class="home-trust__title">同校线下面交约定</text>
+      <text class="home-trust__desc">面交点由学校配置 · 无手续费 · 验货满意再确认</text>
+    </view>
+  </view>
+
+  <fab-dial id="plaza-fab" bind:sell="onFabSell" bind:want="onFabWant" />
+
+  <view wx:if="{{needWxProfile}}" class="wx-profile-mask" catchtouchmove="noop">
+    <view class="wx-profile-sheet" catchtap="noop">
+      <text class="wx-profile-sheet__title">完善昵称</text>
+      <text class="wx-profile-sheet__desc">点头像可选微信头像；点昵称框可选用微信昵称。保存后对方就能认出你。</text>
+      <form bindsubmit="onSubmitWxProfile">
+        <view class="wx-profile-sheet__avatar-wrap">
+          <button
+            class="wx-profile-sheet__avatar"
+            open-type="chooseAvatar"
+            bindchooseavatar="onChooseWxAvatar"
+            hover-class="wx-profile-sheet__avatar--press"
+            hover-stay-time="80"
+          >
+            <image wx:if="{{wxAvatarUrl}}" class="wx-profile-sheet__avatar-img" src="{{wxAvatarUrl}}" mode="aspectFill" />
+            <view wx:else class="wx-profile-sheet__avatar-placeholder">
+              <icon name="{{icons.me}}" size="48rpx" color="accent" />
+              <text>选头像</text>
+            </view>
+          </button>
+        </view>
+        <input
+          class="wx-profile-sheet__input"
+          type="nickname"
+          name="nickname"
+          maxlength="32"
+          placeholder="点这里可选用微信昵称"
+          value="{{wxNicknameDraft}}"
+          bindblur="onWxNicknameBlur"
+        />
+        <button
+          class="wx-profile-sheet__btn"
+          form-type="submit"
+          loading="{{wxProfileBusy}}"
+          disabled="{{wxProfileBusy}}"
+        >保存并使用</button>
+      </form>
+      <view class="wx-profile-sheet__skip" bindtap="onSkipWxProfile" hover-class="wx-profile-sheet__skip--press" hover-stay-time="80">稍后设置</view>
+    </view>
+  </view>
+</view>

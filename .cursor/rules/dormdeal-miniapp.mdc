@@ -1,0 +1,15 @@
+---
+description: WAPP 微信小程序约定（自研 icon/button、自定义 tabBar、禁止过早 wx.cloud）
+globs: WAPP/**
+alwaysApply: false
+---
+
+# 小程序
+
+- `WAPP/` 用 **npm**，不要 pnpm。全局组件是 `/components/icon` 与 `/components/button`（标签 `dd-button`，避免覆盖原生 `button`）。
+- `miniprogram_npm/` 不入库。打开开发者工具前必须有 `@dormdeal/contracts/index.js`，否则 `cd WAPP && npm ci`。白屏先查这个，不要当 UI bug。
+- 底部栏用 `custom-tab-bar/` + `components/icon`。不要给原生 tabBar 配脚本生成的 PNG。
+- 未绑定 CloudBase 前不要写 `wx.cloud.init` 或 `cloudfunctionRoot`。
+- tab 页跳转用 `wx.switchTab`，`onShow` 里调用 `utils/sync-tab.ts`。
+- 主题以 `docs/design-system.md` 为准；冻结 Spec §3 是产品基线。细边框、小圆角、无厚阴影。
+- 细节：`docs/miniapp/tabbar.md`、`docs/miniapp/npm-tdesign.md`。

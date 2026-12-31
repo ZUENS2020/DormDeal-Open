@@ -1,0 +1,10 @@
+{
+  "name": "probe-identity",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase-0 WeChat OpenID mapping probe. Do not reuse in production BFF.",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  }
+}

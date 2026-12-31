@@ -1,0 +1,33 @@
+<view class="page secondary-page">
+  <nav-back />
+  <nav-space />
+  <network-banner />
+  <view wx:if="{{submitted}}" class="panel">
+    <page-state state="empty" title="举报已提交" description="我们会尽快复核，感谢你帮助维护校园交易秩序。" />
+  </view>
+  <block wx:else>
+    <view class="compose-panel">
+      <text class="field-label">举报原因</text>
+      <radio-group class="reason-list" bindchange="onReasonChange">
+        <label wx:for="{{reasons}}" wx:key="value" class="reason-item">
+          <radio value="{{item.value}}" checked="{{reason === item.value}}" color="#BD5338" />
+          <text>{{item.label}}</text>
+        </label>
+      </radio-group>
+    </view>
+    <view class="compose-panel">
+      <text class="field-label">补充说明（可选）</text>
+      <textarea
+        class="detail-input"
+        maxlength="500"
+        value="{{detail}}"
+        bindinput="onDetailInput"
+        placeholder="可以写明违规点，方便审核员处理"
+      />
+    </view>
+    <text wx:if="{{error}}" class="field-error">{{error}}</text>
+    <view class="detail-cta">
+      <dd-button loading="{{submitting}}" bind:tap="onSubmit">提交举报</dd-button>
+    </view>
+  </block>
+</view>
